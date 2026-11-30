@@ -1,0 +1,20 @@
+APLICACIÓN DE LOS MONTÍCULOS AL ALGORITMO DE DIJKSTRA
+
+El algoritmo de Dijkstra encuentra los caminos de menor costo desde un nodo origen hacia todos los demás nodos de un grafo con pesos no negativos. Su funcionamiento se basa en repetir un paso: elegir, entre los nodos que aún no se han procesado, el que tenga la menor distancia conocida desde el origen, y usarlo para intentar mejorar las distancias de sus vecinos (relajación de aristas).
+
+El punto crítico es la elección del nodo con menor distancia. Si las distancias se guardan en un arreglo simple, encontrar el mínimo exige recorrer todos los nodos en cada paso, lo que lleva a una complejidad de O(V^2), donde V es el número de nodos.
+
+Un montículo mínimo se utiliza como cola de prioridad para resolver ese paso de forma eficiente:
+
+1. Se inserta el nodo origen en el montículo con distancia 0, y los demás con distancia infinita (o se insertan al descubrirlos).
+2. En cada iteración se llama a eliminarMin(), que retorna en O(log V) el nodo no procesado con la menor distancia, ya que siempre está en la cima.
+3. Para cada vecino de ese nodo, si se encuentra un camino más corto, se actualiza su distancia y se inserta (o se actualiza) en el montículo con insertar(), que reordena con upHeapify() en O(log V).
+4. El proceso termina cuando el montículo queda vacío.
+
+Con esta estructura, el algoritmo pasa a una complejidad de O((V + E) log V), donde E es el número de aristas, lo cual es mucho más eficiente en grafos dispersos como mapas de rutas o redes de computadoras.
+
+En resumen, el montículo mínimo aporta lo que Dijkstra necesita: acceso inmediato al elemento de menor distancia (peek) y reordenamiento rápido al insertar o eliminar, evitando recorrer todos los nodos en cada paso.
+
+Reflexión personal
+
+Este problema, muy conocido, de encontrar la ruta más óptima, como el ejemplo que mostró el profesor en clase, que no tiene un único resultado específico, nos invita a reflexionar. Pienso que algo similar ocurre en la programación cuando simplificamos el código y lo hacemos más preciso, evitando complejidades innecesarias: una buena estructura de datos puede reducir una solución enorme a una mucho más corta y eficiente. También me llama la atención cómo plataformas de transporte y navegación como Uber y Waze usan algoritmos de búsqueda de caminos, de la familia de Dijkstra, para localizar la ruta más rápida y calcular costos.
